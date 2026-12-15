@@ -1,0 +1,1403 @@
+/* Importamos la fuente Roboto desde Google Fonts para utilizarla en los textos de la página. */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* Definimos los colores principales de la web mediante variables para poder utilizarlos en diferentes partes del diseño sin repetir sus valores.
+   También guardamos una sombra que se aplicará a las tarjetas y otros elementos. */
+:root {
+    --tinta: #293c45;
+    --papel: #fffdf0;
+    --verde: #27785f;
+    --verde-oscuro: #1b5744;
+    --rojo: #b5544f;
+    --rojo-oscuro: #8a3d39;
+    --gris: #5d716d;
+    --linea: #dfe4d2;
+    --sombra: 0 4px 0 rgba(41, 60, 69, 0.28);
+}
+
+/* Hacemos que todos los elementos incluyan sus bordes y espacios interiores dentro de su tamaño total para evitar problemas con las dimensiones. */
+* {
+    box-sizing: border-box;
+}
+
+/* Configuramos el diseño general de la página estableciendo un ancho máximo, centrando el contenido y aplicando el color de fondo, el color del texto y la fuente principal. */
+body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    background: linear-gradient(135deg, #c9e2ce 0%, #83d6ae 52%, #c5cedd 100%) fixed;
+    color: var(--tinta);
+    font: 15px/1.5 'Roboto', Arial, sans-serif;
+}
+
+/* Eliminamos los márgenes que los navegadores añaden por defecto a los títulos y párrafos para controlar nosotros mismos las separaciones. */
+h1, h2, p {
+    margin: 0;
+}
+
+/* Aplicamos una fuente diferente a los títulos, enlaces del menú y botones para diferenciarlos del resto del contenido. */
+h1, h2, nav a, button {
+    font-family: 'Calibri', 'Trebuchet MS', sans-serif;
+}
+
+/* Configuramos los enlaces para que aparezcan en verde y en negrita. */
+a {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* Utilizamos una fuente de estilo monoespaciado en algunos textos informativos y encabezados para darles una apariencia diferente. */
+header p, th, section > p, body > h2 {
+    font-family: 'Courier New', monospace;
+}
+
+/* Diseñamos la cabecera de la página utilizando una estructura grid para distribuir el título y el menú.
+   Añadimos una imagen de Pokémon Hoenn como fondo y un degradado oscuro para que los textos se puedan leer correctamente. */
+header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: end;
+    align-items: end;
+    column-gap: 20px;
+    min-height: 240px;
+    margin-bottom: 26px;
+    padding: 18px 22px;
+    border-radius: 10px;
+    background:
+        linear-gradient(to top, rgba(23, 37, 43, 0.92) 0%, rgba(23, 37, 43, 0.6) 35%, rgba(23, 37, 43, 0) 75%),
+        var(--tinta) url('../assets/hoenn.png') center / cover no-repeat;
+    box-shadow: 0 4px 0 #17252b;
+}
+
+/* Configuramos el título de la cabecera con un color claro y un tamaño mayor para que destaque sobre la imagen de fondo. */
+header h1 {
+    color: var(--papel);
+    font-size: 30px;
+    letter-spacing: -0.5px;
+}
+
+/* Colocamos el texto secundario de la cabecera debajo del título y le aplicamos un tamaño más pequeño. */
+header p {
+    grid-row: 2;
+    color: #d5ebe2;
+    font-size: 12px;
+}
+
+/* Organizamos los enlaces del menú de navegación horizontalmente y los colocamos en la parte derecha de la cabecera. */
+nav {
+    display: flex;
+    gap: 6px;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 0;
+}
+
+/* Damos estilo a los enlaces del menú con espacios interiores, bordes redondeados y letras mayúsculas para que tengan apariencia de botones. */
+nav a {
+    padding: 9px 14px;
+    border-radius: 6px;
+    color: var(--papel);
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+/* Al pasar el ratón por los enlaces del menú cambiamos el fondo y el color del texto para indicar que se pueden seleccionar. */
+nav a:hover {
+    background: var(--papel);
+    color: var(--tinta);
+}
+
+/* Identificamos el enlace de cerrar sesión mediante la palabra logout en su dirección y le aplicamos un fondo rojo para diferenciarlo de las demás opciones. */
+nav a[href*="logout"] {
+    margin-left: 8px;
+    background: var(--rojo);
+}
+
+/* Oscurecemos el botón de cerrar sesión cuando pasamos el ratón por encima. */
+nav a[href*="logout"]:hover {
+    background: var(--rojo-oscuro);
+    color: var(--papel);
+}
+
+/* Aplicamos un diseño común a las secciones de las salas, al formulario del histórico y al formulario de inicio de sesión. 
+   Tendrán fondo claro, bordes redondeados, espacio interior y una pequeña sombra. */
+section, form[action="historico.php"], #form-login {
+    margin-bottom: 22px;
+    padding: 20px 22px;
+    border-radius: 10px;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+}
+
+/* Asignamos un color por defecto a las secciones y después establecemos colores diferentes según su posición.
+   Estos colores servirán para identificar visualmente cada sala y se utilizarán en sus títulos y elementos decorativos. */
+section {
+    --color-sala: #e3b93c;
+}
+
+section:nth-of-type(2) {
+    --color-sala: #4d9564;
+}
+
+section:nth-of-type(3) {
+    --color-sala: #e07f3e;
+}
+
+section:nth-of-type(4) {
+    --color-sala: #5a9fc4;
+}
+
+section:nth-of-type(5) {
+    --color-sala: #6a5192;
+}
+
+section:nth-of-type(6) {
+    --color-sala: #b2875a;
+}
+
+section:nth-of-type(7) {
+    --color-sala: #3f7c85;
+}
+
+section:nth-of-type(8) {
+    --color-sala: #b08fc7;
+}
+
+section:nth-of-type(9) {
+    --color-sala: #2f9b63;
+}
+
+/* Configuramos los títulos de las salas utilizando flex para alinear el texto con su elemento decorativo.
+   También añadimos una línea inferior que utiliza el color asignado a cada sala. */
+section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-sala);
+    font-size: 25px;
+}
+
+/* Creamos un pequeño cuadrado de color delante del título de cada sala utilizando ::before, sin necesidad de añadir otro elemento en el HTML. */
+section h2::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--color-sala);
+}
+
+/* Damos un estilo más discreto a los párrafos informativos que se encuentran directamente dentro de las secciones. */
+section > p {
+    margin-top: 12px;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* Configuramos las tablas para que ocupen todo el ancho disponible y unimos los bordes de sus celdas para conseguir un diseño más limpio. */
+table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Añadimos espacio interior a las celdas y una línea inferior para separar visualmente la información de cada fila. */
+th, td {
+    padding: 11px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
+}
+
+/* Diferenciamos los encabezados de las tablas utilizando letras pequeñas, mayúsculas y un color más suave que el texto normal. */
+th {
+    color: var(--gris);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Quitamos la línea inferior de las celdas de la última fila para que la tabla tenga un acabado más limpio. */
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Cambiamos ligeramente el fondo de las filas cuando pasamos el ratón por encima para facilitar la lectura de la información. */
+tbody tr:hover {
+    background: #f6f4e2;
+}
+
+/* Destacamos en negrita el contenido de la primera columna de cada fila. */
+td:first-child {
+    font-weight: bold;
+}
+
+/* Aplicamos un fondo claro, bordes redondeados y una sombra a las tablas que se encuentran directamente dentro del body. */
+body > table,
+.historico-resultados table {
+    border-radius: 10px;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+}
+
+/* Añadimos más separación a la izquierda de las celdas de las tablas principales para que el contenido no quede tan pegado al borde. */
+body > table th, body > table td,
+.historico-resultados table th, .historico-resultados table td {
+    padding-left: 16px;
+}
+
+/* Hacemos que los campos de texto y los desplegables utilicen la fuente del elemento que los contiene. */
+input, select {
+    font: inherit;
+}
+
+/* Diseñamos los botones principales con fondo verde, texto claro y una sombra inferior que crea un efecto de relieve.
+   También cambiamos el cursor para indicar que se pueden pulsar. */
+button {
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--verde);
+    box-shadow: 0 3px 0 var(--verde-oscuro);
+    color: var(--papel);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Cambiamos ligeramente el color verde de los botones cuando pasamos el ratón por encima. */
+button:hover {
+    background: #2f8a6e;
+}
+
+/* Al pulsar un botón lo desplazamos hacia abajo y eliminamos su sombra para simular que se está presionando físicamente. */
+button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Aplicamos un diseño rojo a los botones que pertenecen a formularios cuya acción contiene la palabra liberar, para diferenciarlos de los botones normales. */
+form[action*="liberar"] button {
+    background: var(--rojo);
+    box-shadow: 0 3px 0 var(--rojo-oscuro);
+}
+
+/* Cambiamos el tono rojo de los botones de liberar cuando pasamos el ratón por encima. */
+form[action*="liberar"] button:hover {
+    background: #c4625d;
+}
+
+/* Configuramos los campos de texto y desplegables añadiendo espacio interior, un borde suave y esquinas redondeadas para mantener el mismo estilo en todos los formularios. */
+input, select {
+    padding: 6px 9px;
+    border: 2px solid #c9d2c0;
+    border-radius: 6px;
+    background: white;
+    color: var(--tinta);
+}
+
+/* Cuando seleccionamos un campo de texto o desplegable, cambiamos su borde a verde y quitamos el contorno predeterminado del navegador. */
+input:focus, select:focus {
+    border-color: var(--verde);
+    outline: none;
+}
+
+/* Damos a las etiquetas de los formularios un tamaño de letra más pequeño y las ponemos en negrita para que sean fáciles de identificar. */
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Eliminamos los márgenes de los formularios que aparecen dentro de las tablas para evitar espacios innecesarios entre sus elementos. */
+td form {
+    margin: 0;
+}
+
+/* Organizamos los elementos del formulario de ocupación horizontalmente y permitimos que pasen a otra línea si no hay suficiente espacio disponible. */
+.form-ocupacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Limitamos el ancho del campo donde se introduce el número de jugadores para que no ocupe más espacio del necesario. */
+.form-ocupacion input {
+    width: 62px;
+}
+
+/* Colocamos los mensajes de error de jugadores en una línea independiente dentro del formulario para que se puedan leer sin mezclarse con los demás campos. */
+.error-jugadores {
+    order: 1;
+    flex-basis: 100%;
+}
+
+/* Organizamos el formulario del histórico con flex para colocar sus campos y botones de manera ordenada, permitiendo que se adapten al espacio disponible. */
+.historico-layout {
+    display: block;
+    margin-bottom: 22px;
+}
+
+.pagina-historico {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+.pagina-historico header,
+.historico-resultados {
+    width: 100%;
+    max-width: 1100px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.historico-filtros {
+    position: fixed;
+    top: 50%;
+    left: max(32px, calc(50% - 820px));
+    width: 230px;
+    transform: translateY(-50%);
+}
+
+.historico-filtros form[action="historico.php"] {
+    width: 100%;
+    margin: 0;
+}
+
+.historico-resultados {
+    min-width: 0;
+}
+
+.historico-resultados > p,
+.historico-count {
+    width: fit-content;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+}
+
+.historico-resultados > p {
+    margin-bottom: 18px;
+}
+
+.historico-count {
+    max-width: 100%;
+    margin: 12px 0 0;
+}
+
+.historico-resultados > p[role="alert"] {
+    border-left: 6px solid var(--rojo);
+}
+
+form[action="historico.php"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+}
+
+/* Cada campo y las acciones del filtro mantienen su propio ancho. */
+form[action="historico.php"] .filtro-campo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 5px;
+    width: 100%;
+}
+
+form[action="historico.php"] .filtro-campo label {
+    margin: 0;
+}
+
+form[action="historico.php"] .filtro-campo select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+}
+
+form[action="historico.php"] .filtro-acciones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+}
+
+form[action="historico.php"] .filtro-acciones button,
+form[action="historico.php"] .filtro-acciones a {
+    width: 100%;
+    min-height: 44px;
+}
+
+form[action="historico.php"] .filtro-acciones button {
+    margin: 0;
+}
+
+form[action="historico.php"] .filtro-acciones a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+/* Ocultamos los elementos de alerta que no tienen contenido para evitar que aparezcan mensajes de error vacíos en la página. */
+[role="alert"]:empty {
+    display: none;
+}
+
+/* Aplicamos un color rojo oscuro y un tamaño de letra reducido a los mensajes de error generales y a los errores relacionados con los jugadores. */
+[role="alert"], .error-jugadores {
+    color: var(--rojo-oscuro);
+    font-size: 13px;
+}
+
+/* Damos apariencia de pequeñas tarjetas a los párrafos que están directamente dentro del body, utilizando un fondo claro, espacio interior y sombra. */
+body > p {
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--papel);
+    box-shadow: var(--sombra);
+}
+
+/* Destacamos los mensajes de estado o confirmación con una línea verde en el lateral izquierdo y el texto en negrita. */
+body > p[role="status"] {
+    border-left: 6px solid var(--verde);
+    font-weight: bold;
+}
+
+/* Destacamos los mensajes de error con una línea roja en el lateral izquierdo para diferenciarlos de los mensajes de confirmación. */
+body > p[role="alert"] {
+    border-left: 6px solid var(--rojo);
+}
+
+/* Login dividido: mensaje a la izquierda y acceso a la derecha. */
+body.login-page {
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #f8faf4;
+}
+
+.login-contenedor {
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(320px, 52%) minmax(380px, 48%);
+}
+
+.login-mensaje {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 54px 7vw 64px;
+    border-radius: 0;
+    background-image: none;
+    background-color: #17272c;
+    background: linear-gradient(145deg, #263f45 0%, #17272c 100%);
+    box-shadow: none;
+    color: #ffffff;
+}
+
+.login-mensaje > div {
+    margin: 12px 0 0;
+}
+
+.login-mensaje h2 {
+    color: #ffffff;
+}
+
+.login-mensaje h2 strong {
+    color: #b5ddce;
+}
+
+.login-descripcion {
+    max-width: 480px;
+    margin: 30px 0 0;
+    color: #d1ddd7;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.login-contenido {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 48px;
+    border-radius: 0;
+    background: #f8faf4;
+    box-shadow: none;
+}
+
+.login-caja {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-cabecera {
+    margin-bottom: 32px;
+}
+
+.login-cabecera h1 {
+    margin: 0;
+    color: var(--tinta);
+    font-size: 44px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+#form-login {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.login-campo {
+    margin-bottom: 18px;
+}
+
+#form-login .login-campo label {
+    display: block;
+    margin: 0 0 7px;
+}
+
+#form-login .login-campo input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 2px solid #ccd5c8;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+}
+
+.login-error {
+    width: 100% !important;
+    margin: 8px 0 16px !important;
+    padding: 10px 12px !important;
+    border-left: 4px solid var(--rojo) !important;
+    border-radius: 6px;
+    background: #f8e9e6 !important;
+    box-shadow: none !important;
+    color: var(--rojo-oscuro) !important;
+}
+
+#form-login button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 4px;
+    font-size: 16px;
+}
+
+/* Separación real del login: esta sección no hereda la cabecera ni sus imágenes. */
+.login-mensaje,
+.login-mensaje::before,
+.login-mensaje::after {
+    background-image: none !important;
+}
+
+.login-mensaje {
+    position: relative;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: #17272c !important;
+    color: #ffffff;
+}
+
+.login-marcar {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, .42);
+    border-radius: 5px;
+    background: #263f45;
+    color: #ffffff;
+    font: bold 15px 'Calibri', 'Trebuchet MS', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.login-mensaje > div {
+    flex: 1;
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-mensaje h2 {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #ffffff;
+    font-size: clamp(44px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.login-mensaje h2::before {
+    content: none;
+}
+
+.login-mensaje h2 strong {
+    display: block;
+    margin-top: 10px;
+    color: #b5ddce;
+}
+
+.login-descripcion {
+    color: #edf5f1;
+}
+
+@media (max-width: 1640px) {
+    .historico-filtros {
+        position: static;
+        width: 230px;
+        margin-left: 32px;
+        margin-bottom: 16px;
+        transform: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .historico-filtros {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .admin-recursos section > form:not(.form-filtros) {
+        align-items: stretch;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .admin-recursos label,
+    .admin-recursos input,
+    .admin-recursos select,
+    .admin-recursos table,
+    .admin-recursos td {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-recursos input[type="file"] {
+        width: 100%;
+    }
+
+    .admin-recursos table td > *,
+    .admin-recursos td form {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-usuarios table tr,
+    .admin-usuarios table td,
+    .admin-usuarios table td > *,
+    .admin-usuarios table form {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-usuarios table td {
+        grid-template-columns: minmax(72px, 30%) minmax(0, 1fr);
+    }
+
+    .admin-usuarios table input,
+    .admin-usuarios table select,
+    .admin-usuarios table button {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* Adaptamos el diseño a dispositivos móviles. */
+@media (max-width: 700px) {
+    body {
+        padding: 12px 10px 28px;
+    }
+
+    .pagina-historico {
+        padding: 12px 10px 28px;
+    }
+
+    header {
+        min-height: 180px;
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        grid-row: auto;
+    }
+
+    nav {
+        grid-column: 1;
+        grid-row: auto;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    nav a {
+        flex: 1 1 140px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a[href*="logout"] {
+        margin-left: 0;
+    }
+
+    section,
+    form[action="historico.php"],
+    #form-login,
+    body > table {
+        margin-bottom: 16px;
+    }
+
+    section {
+        overflow: visible;
+        padding: 16px 12px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    form[action="historico.php"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    form[action="historico.php"] .filtro-campo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+    }
+
+    form[action="historico.php"] .filtro-campo label {
+        margin: 0;
+    }
+
+    form[action="historico.php"] .filtro-campo select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    form[action="historico.php"] .filtro-acciones {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+
+    form[action="historico.php"] .filtro-acciones button,
+    form[action="historico.php"] .filtro-acciones a {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    form[action="historico.php"] .filtro-acciones button {
+        margin: 0;
+    }
+
+    form[action="historico.php"] .filtro-acciones a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 8px 16px;
+        text-align: center;
+    }
+
+    input,
+    select,
+    button {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    #form-login {
+        width: calc(100% - 20px);
+        max-width: 350px;
+        padding: 20px 16px;
+    }
+
+    #form-login input,
+    #form-login button {
+        min-height: 44px;
+    }
+
+    .form-ocupacion {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .form-ocupacion label {
+        margin-bottom: -4px;
+    }
+
+    .form-ocupacion input,
+    .form-ocupacion button,
+    td form[action*="liberar"] button {
+        width: 100%;
+    }
+
+    .form-ocupacion input {
+        max-width: none;
+    }
+
+    .error-jugadores {
+        order: initial;
+    }
+
+    /* Las tablas pasan a verse como una tarjeta por cada fila. */
+    table,
+    body > table,
+    .historico-resultados table {
+        display: block;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .historico-layout {
+        display: block;
+    }
+
+    .historico-layout form[action="historico.php"] {
+        position: static;
+        width: 100%;
+        margin-bottom: 16px;
+        transform: none;
+    }
+
+    table thead {
+        display: none;
+    }
+
+    table tbody,
+    table tr,
+    table td {
+        display: block;
+        width: 100%;
+    }
+
+    table tbody {
+        display: grid;
+        gap: 12px;
+    }
+
+    table tr {
+        padding: 8px 12px;
+        border: 1px solid var(--linea);
+        border-radius: 8px;
+        background: var(--papel);
+    }
+
+    table tbody tr:hover {
+        background: var(--papel);
+    }
+
+    table td {
+        display: grid;
+        grid-template-columns: minmax(90px, 34%) 1fr;
+        gap: 8px;
+        align-items: start;
+        padding: 9px 4px;
+        border-bottom: 1px solid var(--linea);
+        font-weight: normal;
+        text-align: left;
+    }
+
+    table td:last-child {
+        border-bottom: 0;
+    }
+
+    table td::before {
+        content: attr(data-label);
+        color: var(--gris);
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    td:first-child {
+        font-weight: normal;
+    }
+
+    body > table td,
+    .historico-resultados table td {
+        padding-left: 4px;
+    }
+
+    body > table td[colspan],
+    .historico-resultados table td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    body > table td[colspan]::before,
+    .historico-resultados table td[colspan]::before {
+        content: none;
+    }
+
+    body.login-page {
+        min-height: 100svh;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .login-contenedor {
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+        grid-template-rows: 180px minmax(420px, 1fr);
+    }
+
+    .login-mensaje {
+        min-height: 180px;
+        justify-content: space-between;
+        padding: 18px 20px;
+        background-image: none;
+    }
+
+    .login-mensaje > div {
+        margin: 12px 0 0;
+    }
+
+    .login-etiqueta {
+        display: none;
+    }
+
+    .login-mensaje h2 {
+        max-width: 360px;
+        font-size: 30px;
+        line-height: 1;
+        letter-spacing: -1px;
+    }
+
+    .login-descripcion {
+        display: none;
+    }
+
+    .login-contenido {
+        min-height: 420px;
+        align-items: flex-start;
+        padding: 36px 20px 28px;
+    }
+
+    .login-caja {
+        max-width: 420px;
+    }
+
+    .login-cabecera {
+        margin-bottom: 24px;
+    }
+
+    .login-cabecera h1 {
+        font-size: 34px;
+    }
+}
+
+.swal2-popup.alerta-cutre {
+    width: min(320px, calc(100vw - 32px)) !important;
+    padding: 14px !important;
+    border: 1px solid var(--linea) !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    font-family: 'Roboto', Arial, sans-serif !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-titulo {
+    padding: 0 !important;
+    color: var(--tinta) !important;
+    font-size: 15px !important;
+    font-family: inherit !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-texto {
+    margin: 8px 0 !important;
+    color: var(--tinta) !important;
+    font-size: 12px !important;
+    font-family: inherit !important;
+}
+
+.swal2-popup.alerta-cutre .swal2-icon {
+    display: none !important;
+}
+
+.swal2-popup.alerta-cutre .swal2-actions {
+    gap: 6px;
+    margin: 8px 0 0 !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-confirmar,
+.swal2-popup.alerta-cutre .alerta-cutre-cancelar {
+    padding: 6px 10px !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-confirmar {
+    background: var(--verde) !important;
+    color: #fff !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-cancelar {
+    background: var(--rojo) !important;
+    color: #fff !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-confirmar:hover {
+    background: var(--verde-oscuro) !important;
+}
+
+.swal2-popup.alerta-cutre .alerta-cutre-cancelar:hover {
+    background: var(--rojo-oscuro) !important;
+}
+
+/* Estilos específicos para el encabezado del formulario de login, para aislarlo de la cabecera general. */
+header.login-cabecera {
+    min-height: 0;
+    display: block;
+    margin: 0 0 32px;
+    padding: 0;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none;
+}
+
+header.login-cabecera h1,
+header.login-cabecera h2 {
+    background: none;
+}
+
+.imagen-sala {
+    display: block;
+    width: min(460px, 100%);
+    max-height: 260px;
+    margin: 12px auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.imagen-sala-contenedor {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
+}
+
+.form-reserva,
+.form-puesto,
+.form-filtros,
+.recurso-fila > form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.form-reserva label,
+.form-filtros label,
+.recurso-fila label {
+    display: grid;
+    gap: 4px;
+}
+
+.form-reserva input[type="datetime-local"] {
+    max-width: 190px;
+}
+
+.puesto-asignado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.puesto-asignado button,
+.form-puesto button {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.recurso-fila {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+}
+
+.recurso-fila > form {
+    width: 100%;
+}
+
+.recurso-fila input,
+.recurso-fila select {
+    max-width: 100%;
+}
+
+@media (max-width: 700px) {
+    .form-reserva,
+    .form-filtros,
+    .recurso-fila > form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .form-reserva input,
+    .form-reserva select,
+    .form-reserva button,
+    .form-filtros input,
+    .form-filtros select,
+    .recurso-fila input,
+    .recurso-fila select,
+    .recurso-fila button {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Pa que se vea cual es ocupar y cual reservar, que antes quedaban to juntos. */
+.acciones-modulo {
+    min-width: 300px;
+    vertical-align: top;
+}
+
+.acciones-modulo .form-ocupacion,
+.acciones-modulo .form-reserva {
+    display: grid;
+    gap: 9px;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid;
+    border-radius: 9px;
+}
+
+.acciones-modulo .form-ocupacion {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    border-color: #b6d6c3;
+    background: #f1f8f2;
+}
+
+.acciones-modulo .form-reserva {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    border-color: #b9c9e6;
+    background: #f1f4fb;
+}
+
+.acciones-modulo .titulo-formulario {
+    grid-column: 1 / -1;
+    color: var(--verde-oscuro);
+    font-size: 14px;
+}
+
+.acciones-modulo .form-reserva .titulo-formulario {
+    color: #344f82;
+}
+
+.acciones-modulo .form-reserva label:first-of-type {
+    grid-column: 1 / -1;
+}
+
+.acciones-modulo .form-ocupacion input,
+.acciones-modulo .form-reserva input {
+    width: 100%;
+    max-width: none;
+}
+
+.acciones-modulo .error-jugadores,
+.acciones-modulo .form-ocupacion button,
+.acciones-modulo .form-reserva button {
+    grid-column: 1 / -1;
+}
+
+.acciones-modulo .form-reserva button {
+    background: #405f9b;
+    box-shadow: 0 3px 0 #2d426d;
+}
+
+.acciones-modulo .form-reserva button:hover {
+    background: #5273b2;
+}
+
+.acciones-modulo form[action*="liberar"] button {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .acciones-modulo {
+        min-width: 0;
+    }
+
+    .acciones-modulo .form-ocupacion,
+    .acciones-modulo .form-reserva {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acciones-modulo .form-reserva label:first-of-type,
+    .acciones-modulo .titulo-formulario,
+    .acciones-modulo .error-jugadores,
+    .acciones-modulo .form-ocupacion button,
+    .acciones-modulo .form-reserva button {
+        grid-column: 1;
+    }
+}
+
+
+
+.form-cancelar-reserva button {
+    background: var(--rojo);
+    box-shadow: 0 3px 0 var(--rojo-oscuro);
+}
+
+.form-cancelar-reserva button:hover {
+    background: #c4625d;
+}
+
+.acciones-modulo .form-cancelar-reserva button {
+    width: 100%;
+}
+
+
+
+.form-crud-sala {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    align-items: end;
+}
+
+.form-crud-sala label,
+.form-crud-editar label {
+    display: grid;
+    gap: 4px;
+}
+
+.form-crud-sala button,
+.form-crud-editar button {
+    width: 100%;
+}
+
+.form-crud-eliminar {
+    margin: 0;
+}
+
+.form-crud-eliminar button {
+    background: var(--rojo);
+    box-shadow: 0 3px 0 var(--rojo-oscuro);
+}
+
+.form-crud-eliminar button:hover {
+    background: #c4625d;
+}
+
+.panel-metrica {
+    padding: 14px;
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    background: #f1f8f2;
+}
+
+.panel-metrica h3 {
+    margin: 0 0 8px;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.panel-metrica p {
+    color: var(--verde-oscuro);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+
+.form-incidencia label {
+    display: grid;
+    gap: 4px;
+}
+
+.form-incidencia textarea {
+    width: 100%;
+    min-height: 82px;
+    padding: 8px 9px;
+    border: 2px solid #c9d2c0;
+    border-radius: 6px;
+    background: white;
+    color: var(--tinta);
+    font: inherit;
+    resize: vertical;
+}
+
+.form-incidencia textarea:focus {
+    border-color: var(--verde);
+    outline: none;
+}
+
+
+.form-disponibilidad label {
+    display: grid;
+    gap: 4px;
+}
+
+@media (max-width: 700px) {
+    .form-incidencia {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-incidencia input,
+    .form-incidencia select,
+    .form-incidencia textarea,
+    .form-incidencia button,
+    .form-disponibilidad input,
+    .form-disponibilidad button {
+        width: 100%;
+        max-width: none;
+    }
+}
